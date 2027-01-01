@@ -1,3 +1,5 @@
+const PAGE_SIZE = 20;
+
 const $ = (id) => document.getElementById(id);
 
 const elements = {
@@ -5,6 +7,10 @@ const elements = {
   galleryView: $("gallery-view"),
   tableRows: $("table-rows"),
   galleryGrid: $("gallery-grid"),
+  sentinel: $("scroll-sentinel"),
+  previousButton: $("prev"),
+  nextButton: $("next"),
+  pageLabel: $("page"),
   tableButton: $("table-btn"),
   galleryButton: $("gallery-btn"),
   likes: $("likes"),
@@ -14,7 +20,18 @@ const elements = {
   language: $("lang"),
 };
 
-let abortController;
+const state = {
+  viewMode: "table",
+  tablePage: 1,
+  galleryPage: 0,
+  loadingGallery: false,
+  tableDirty: true,
+  galleryDirty: true,
+};
+
+let tableAbort = null;
+let galleryAbort = null;
+let detailSequence = 0;
 
 function createElement(tag, className, text) {
   const element = document.createElement(tag);
@@ -72,7 +89,7 @@ function createExpandButton(targetId) {
 
 function createDetails(movie, prefix, includeTrailer = true) {
   const details = createElement("div", "detail");
-  details.id = `${prefix}-${movie.index}`;
+  details.id = `${prefix}-${++detailSequence}`;
   details.hidden = true;
   const content = createElement("div", includeTrailer ? "detail-grid" : "");
   if (includeTrailer) content.append(createTrailer(movie.title));
@@ -115,35 +132,88 @@ function createGalleryCard(movie) {
   return card;
 }
 
-function renderMovies(movies) {
-  elements.tableRows.replaceChildren(...movies.map(createTableRow));
-  elements.galleryGrid.replaceChildren(...movies.map(createGalleryCard));
-}
-
-async function loadMovies() {
-  abortController?.abort();
-  abortController = new AbortController();
-
+async function fetchPage(page, signal) {
   const params = new URLSearchParams({
     localization: elements.language.value,
     seed: elements.seed.value.trim() || "0",
     likes: elements.likes.value || "0",
     reviews: elements.reviews.value || "0",
-    count: "20",
+    page: String(page),
+    pageSize: String(PAGE_SIZE),
   });
 
+  const response = await fetch(`/api/movies?${params}`, { signal });
+  if (!response.ok) throw new Error(`Movie request failed: ${response.status}`);
+  return response.json();
+}
+
+async function loadTablePage(page) {
+  tableAbort?.abort();
+  tableAbort = new AbortController();
+
+  state.tablePage = Math.max(1, page);
+  elements.pageLabel.textContent = String(state.tablePage);
+  elements.previousButton.disabled = state.tablePage <= 1;
+
   try {
-    const response = await fetch(`/api/movies?${params}`, {
-      signal: abortController.signal,
-    });
-    if (!response.ok) throw new Error(`Movie request failed: ${response.status}`);
-    renderMovies(await response.json());
+    const movies = await fetchPage(state.tablePage, tableAbort.signal);
+    elements.tableRows.replaceChildren(...movies.map(createTableRow));
+    elements.nextButton.disabled = movies.length < PAGE_SIZE;
+    state.tableDirty = false;
   } catch (error) {
     if (error.name !== "AbortError") console.error(error);
   }
 }
 
-function show(mode) {
+async function loadNextGalleryBatch() {
+  if (state.loadingGallery || state.viewMode !== "gallery") return;
+
+  state.loadingGallery = true;
+  elements.sentinel.textContent = "Loading more movies...";
+  galleryAbort?.abort();
+  galleryAbort = new AbortController();
+  const nextPage = state.galleryPage + 1;
+
+  try {
+    const movies = await fetchPage(nextPage, galleryAbort.signal);
+    elements.galleryGrid.append(...movies.map(createGalleryCard));
+    state.galleryPage = nextPage;
+    state.galleryDirty = false;
+    elements.sentinel.textContent = "Scroll down to load more";
+  } catch (error) {
+    if (error.name !== "AbortError") console.error(error);
+  } finally {
+    state.loadingGallery = false;
+  }
+}
+
+function resetAndReload() {
+  tableAbort?.abort();
+  galleryAbort?.abort();
+  state.tablePage = 1;
+  state.galleryPage = 0;
+  state.loadingGallery = false;
+  state.tableDirty = true;
+  state.galleryDirty = true;
+  elements.galleryGrid.replaceChildren();
+  window.scrollTo({ top: 0, behavior: "instant" });
+
+  if (state.viewMode === "table") loadTablePage(1);
+  else loadNextGalleryBatch();
+}
+
+function debounce(callback, delay) {
+  let timeout;
+  return (...args) => {
+    clearTimeout(timeout);
+    timeout = setTimeout(() => callback(...args), delay);
+  };
+}
+
+const debouncedReset = debounce(resetAndReload, 150);
+
+function setViewMode(mode) {
+  state.viewMode = mode;
   const showTable = mode === "table";
   elements.tableView.hidden = !showTable;
   elements.galleryView.hidden = showTable;
@@ -151,10 +221,23 @@ function show(mode) {
   elements.galleryButton.classList.toggle("active", !showTable);
   elements.tableButton.setAttribute("aria-pressed", String(showTable));
   elements.galleryButton.setAttribute("aria-pressed", String(!showTable));
+
+  if (showTable && state.tableDirty) loadTablePage(state.tablePage);
+  if (!showTable && state.galleryDirty) loadNextGalleryBatch();
 }
 
-elements.tableButton.addEventListener("click", () => show("table"));
-elements.galleryButton.addEventListener("click", () => show("gallery"));
+const scrollObserver = new IntersectionObserver(
+  (entries) => {
+    if (entries[0].isIntersecting) loadNextGalleryBatch();
+  },
+  { rootMargin: "300px" }
+);
+scrollObserver.observe(elements.sentinel);
+
+elements.tableButton.addEventListener("click", () => setViewMode("table"));
+elements.galleryButton.addEventListener("click", () => setViewMode("gallery"));
+elements.previousButton.addEventListener("click", () => loadTablePage(state.tablePage - 1));
+elements.nextButton.addEventListener("click", () => loadTablePage(state.tablePage + 1));
 
 document.addEventListener("click", (event) => {
   const button = event.target.closest(".exp");
@@ -167,15 +250,15 @@ document.addEventListener("click", (event) => {
 });
 
 [elements.likes, elements.reviews, elements.seed].forEach((element) => {
-  element.addEventListener("input", loadMovies);
+  element.addEventListener("input", debouncedReset);
 });
-elements.language.addEventListener("change", loadMovies);
+elements.language.addEventListener("change", resetAndReload);
 
 elements.randomSeed.addEventListener("click", () => {
   const bytes = new Uint32Array(2);
   crypto.getRandomValues(bytes);
   elements.seed.value = ((BigInt(bytes[0]) << 32n) | BigInt(bytes[1])).toString();
-  loadMovies();
+  resetAndReload();
 });
 
 async function initialize() {
@@ -193,7 +276,7 @@ async function initialize() {
   } catch (error) {
     console.error(error);
   }
-  await loadMovies();
+  resetAndReload();
 }
 
 initialize();

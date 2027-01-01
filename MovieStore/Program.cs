@@ -15,10 +15,12 @@ app.MapGet("/api/movies", (
     string seed = "482910475829104",
     double likes = 3.5,
     double reviews = 2.5,
-    int count = 20) =>
+    long page = 1,
+    int pageSize = 20) =>
 {
-    var safeCount = Math.Clamp(count, 1, 50);
-    return Results.Ok(gen.GenerateBatch(localization ?? "", seed, likes, reviews, startIndex: 1, count: safeCount));
+    var safePage = Math.Max(1, page);
+    var safePageSize = Math.Clamp(pageSize, 1, 50);
+    return Results.Ok(gen.GenerateBatch(localization ?? "", seed, likes, reviews, safePage, safePageSize));
 });
 
 app.Run();
