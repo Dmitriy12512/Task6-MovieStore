@@ -1,0 +1,22 @@
+{
+  "region": "en-US",
+  "regionName": "English (USA)",
+  "bogusLocale": "en_US",
+  "genres": ["Action", "Sci-Fi", "Thriller", "Drama", "Comedy", "Mystery", "Adventure", "Horror"],
+  "titleTemplates": [
+    "{adj} {noun}",
+    "The {adj} {noun}",
+    "{noun} of {place}",
+    "{adj} {noun} Plus",
+    "Last {noun} in {place}"
+  ],
+  "adjectives": ["Fast", "Silent", "Midnight", "Crimson", "Broken", "Electric", "Hollow", "Golden", "Frozen", "Shadow"],
+  "nouns": ["Carrot", "Harbor", "Lantern", "Orbit", "Signal", "Compass", "Mirror", "Canyon", "Protocol", "Horizon"],
+  "places": ["Harbor Nine", "Glass City", "Red Valley", "North Station", "Iron Pier", "Silver Bay"],
+  "reviewTemplates": [
+    "Surprisingly {adj} pacing from the opening scene to the final {noun}.",
+    "Strong performances and a memorable soundtrack carry this {genre} story.",
+    "Starts slow around {place}, then completely grips you in the third act.",
+    "Stylish visuals and sharp dialogue—easily one of the better {genre} picks this year."
+  ]
+}

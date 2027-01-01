@@ -1,11 +1,13 @@
 {
   "version": 2,
-  "dgSpecHash": "gVaTZGHPx7k=",
+  "dgSpecHash": "vMLn7OMQ15M=",
   "success": true,
   "projectFilePath": "C:\\Users\\Djeme\\OneDrive\\Desktop\\inrernship\\Task6-MovieStore\\Task6-MovieStore\\MovieStore\\MovieStore.csproj",
   "expectedPackageFiles": [
+    "C:\\Users\\Djeme\\.nuget\\packages\\bogus\\35.6.5\\bogus.35.6.5.nupkg.sha512",
     "C:\\Users\\Djeme\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.16\\microsoft.aspnetcore.openapi.10.0.16.nupkg.sha512",
-    "C:\\Users\\Djeme\\.nuget\\packages\\microsoft.openapi\\2.13.0\\microsoft.openapi.2.13.0.nupkg.sha512"
+    "C:\\Users\\Djeme\\.nuget\\packages\\microsoft.openapi\\2.13.0\\microsoft.openapi.2.13.0.nupkg.sha512",
+    "C:\\Users\\Djeme\\.nuget\\packages\\system.io.hashing\\11.0.1\\system.io.hashing.11.0.1.nupkg.sha512"
   ],
   "logs": []
 }

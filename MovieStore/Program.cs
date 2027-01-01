@@ -1,43 +1,24 @@
-var builder = WebApplication.CreateBuilder(args);
+using MovieStore.Services;
 
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddSingleton<MovieGenerator>();
 
 var app = builder.Build();
-
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-    app.MapOpenApi();
-}
-
-app.UseHttpsRedirection();
 app.UseDefaultFiles();
 app.UseStaticFiles();
 
-var summaries = new[]
-{
-    "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-};
+app.MapGet("/api/localizations", (MovieGenerator gen) => Results.Ok(gen.GetLocalizations()));
 
-app.MapGet("/weatherforecast", () =>
+app.MapGet("/api/movies", (
+    MovieGenerator gen,
+    string? localization = null,
+    string seed = "482910475829104",
+    double likes = 3.5,
+    double reviews = 2.5,
+    int count = 20) =>
 {
-    var forecast =  Enumerable.Range(1, 5).Select(index =>
-        new WeatherForecast
-        (
-            DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-            Random.Shared.Next(-20, 55),
-            summaries[Random.Shared.Next(summaries.Length)]
-        ))
-        .ToArray();
-    return forecast;
-})
-.WithName("GetWeatherForecast");
+    var safeCount = Math.Clamp(count, 1, 50);
+    return Results.Ok(gen.GenerateBatch(localization ?? "", seed, likes, reviews, startIndex: 1, count: safeCount));
+});
 
 app.Run();
-
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
-{
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-}
