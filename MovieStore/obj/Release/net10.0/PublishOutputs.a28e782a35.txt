@@ -1,0 +1,13 @@
+C:\Users\Djeme\OneDrive\Desktop\inrernship\Task6-MovieStore\Task6-MovieStore\MovieStore\publish\MovieStore.exe
+C:\Users\Djeme\OneDrive\Desktop\inrernship\Task6-MovieStore\Task6-MovieStore\MovieStore\publish\appsettings.Development.json
+C:\Users\Djeme\OneDrive\Desktop\inrernship\Task6-MovieStore\Task6-MovieStore\MovieStore\publish\appsettings.json
+C:\Users\Djeme\OneDrive\Desktop\inrernship\Task6-MovieStore\Task6-MovieStore\MovieStore\publish\Data\Locales\en-US.json
+C:\Users\Djeme\OneDrive\Desktop\inrernship\Task6-MovieStore\Task6-MovieStore\MovieStore\publish\Data\Locales\ru-RU.json
+C:\Users\Djeme\OneDrive\Desktop\inrernship\Task6-MovieStore\Task6-MovieStore\MovieStore\publish\MovieStore.dll
+C:\Users\Djeme\OneDrive\Desktop\inrernship\Task6-MovieStore\Task6-MovieStore\MovieStore\publish\MovieStore.deps.json
+C:\Users\Djeme\OneDrive\Desktop\inrernship\Task6-MovieStore\Task6-MovieStore\MovieStore\publish\MovieStore.runtimeconfig.json
+C:\Users\Djeme\OneDrive\Desktop\inrernship\Task6-MovieStore\Task6-MovieStore\MovieStore\publish\MovieStore.pdb
+C:\Users\Djeme\OneDrive\Desktop\inrernship\Task6-MovieStore\Task6-MovieStore\MovieStore\publish\Bogus.dll
+C:\Users\Djeme\OneDrive\Desktop\inrernship\Task6-MovieStore\Task6-MovieStore\MovieStore\publish\Microsoft.AspNetCore.OpenApi.dll
+C:\Users\Djeme\OneDrive\Desktop\inrernship\Task6-MovieStore\Task6-MovieStore\MovieStore\publish\Microsoft.OpenApi.dll
+C:\Users\Djeme\OneDrive\Desktop\inrernship\Task6-MovieStore\Task6-MovieStore\MovieStore\publish\System.IO.Hashing.dll
