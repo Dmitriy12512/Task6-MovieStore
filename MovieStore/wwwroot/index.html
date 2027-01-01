@@ -4,7 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Movie Store</title>
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -22,10 +21,7 @@
 
       <div class="tl-action">
         <label for="lang">Language</label>
-        <select id="lang">
-          <option value="en-US" selected>English (USA)</option>
-          <option value="ru-RU">Russian (Russia)</option>
-        </select>
+        <select id="lang"></select>
       </div>
 
       <div class="tl-action">
@@ -35,12 +31,12 @@
           <button id="rnd" type="button">↻</button>
         </div>
       </div>
-      
+
       <div class="tl-action">
         <span>View</span>
         <div class="view-controls">
           <button id="table-btn" type="button" class="active">Table</button>
-          <button id="gallery-btn" type="button" >Gallery</button>
+          <button id="gallery-btn" type="button">Gallery</button>
         </div>
       </div>
     </header>
@@ -48,134 +44,32 @@
     <main>
       <section id="table-view">
         <div class="table-header">
-          <span>#</span><span>Title</span><span>Actors</span><span>Year</span><span>Genre</span>
+          <span>#</span>
+          <span>Title</span>
+          <span>Actors</span>
+          <span>Year</span>
+          <span>Genre</span>
         </div>
-
-        <div class="movie-list">
-          <article class="movie-row">
-            <div class="movie-summary">
-              <span>1</span>
-              <strong>Fast Carrot Plus</strong>
-              <span>John Smith Jr., Clara Vance</span>
-              <span>2024</span>
-              <span>Action</span>
-            </div>
-            <button class="exp" type="button" data-target="d1"></button>
-            <div class="detail" id="d1" hidden>
-              <div class="detail-grid">
-                <div class="trailer">
-                  <span>Trailer Preview</span>
-                  <button type="button">▶</button>
-                  <strong>Fast Carrot Plus</strong>
-                </div>
-                <div class="reviews">
-                  <div class="reviews-heading">
-                    <b>Reviews (2)</b>
-                    <span>♥ 4 likes</span>
-                  </div>
-                  <div class="review-list">
-                    <div>
-                      <b>Alex Morgan</b>
-                      <p>Intense pacing from the opening frame to the final twist.</p>
-                    </div>
-                    <div>
-                      <b>Hannah Reid</b>
-                      <p>Great chemistry between the leads and a memorable soundtrack.</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="movie-row">
-            <div class="movie-summary">
-              <span>2</span>
-              <strong>Midnight Over Harbor Nine</strong>
-              <span>David Chen, Elena Rostova</span>
-              <span>2021</span>
-              <span>Thriller</span>
-            </div>
-            <button class="exp" type="button" data-target="d2"></button>
-            <div class="detail" id="d2" hidden>
-              <div class="detail-grid">
-                <div class="trailer">
-                  <span>Trailer Preview</span>
-                  <button type="button">▶</button>
-                  <strong>Midnight Over Harbor Nine</strong>
-                </div>
-                <div class="reviews">
-                  <div class="reviews-heading">
-                    <b>Reviews (1)</b>
-                    <span>♥ 2 likes</span>
-                  </div>
-                  <div class="review-list">
-                    <div>
-                      <b>Marcus Bell</b>
-                      <p>Slow burn at first, then completely grips you in the third act.</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
+        <div id="table-rows" class="movie-list"></div>
 
         <nav>
           <button id="prev" type="button" disabled>← Prev</button>
           <span>Page <b id="page">1</b></span>
-          <button id="next" type="button" >Next →</button>
+          <button id="next" type="button" disabled>Next →</button>
         </nav>
       </section>
 
       <section id="gallery-view" hidden>
-        <div class="gallery">
-          <article class="movie-card">
-            <div class="card-header">
-              <span>1</span><strong>Fast Carrot Plus</strong>
-              <span>John Smith Jr., Clara Vance</span><span>2024</span><span>Action</span>
-            </div>
-            <div class="card-trailer-wrap">
-              <div class="trailer">
-                <span>Trailer Preview</span>
-                <button type="button">▶</button>
-                <strong>Fast Carrot Plus</strong>
-              </div>
-            </div>
-            <button class="exp" type="button" data-target="g1"></button>
-            <div class="detail" id="g1" hidden>
-              <div class="reviews-heading"><b>Reviews (2)</b><span>♥ 4 likes</span></div>
-              <p>Alex Morgan: Intense pacing from the opening frame to the final twist.</p>
-              <p>Hannah Reid: Great chemistry between the leads and a memorable soundtrack.</p>
-            </div>
-          </article>
-
-          <article class="movie-card">
-            <div class="card-header">
-              <span>2</span><strong>Midnight Over Harbor Nine</strong>
-              <span>David Chen, Elena Rostova</span><span>2021</span><span>Thriller</span>
-            </div>
-            <div class="card-trailer-wrap">
-              <div class="trailer">
-                <span>Trailer Preview</span>
-                <button type="button">▶</button>
-                <strong>Midnight Over Harbor Nine</strong>
-              </div>
-            </div>
-            <button class="exp" type="button" data-target="g2"></button>
-            <div class="detail" id="g2" hidden>
-              <div class="reviews-heading"><b>Reviews (1)</b><span>♥ 2 likes</span></div>
-              <p>Marcus Bell: Slow burn at first, then completely grips you in the third act.</p>
-            </div>
-          </article>
-        </div>
+        <div id="gallery-grid" class="gallery"></div>
       </section>
+      <footer>
+        <div>Made by <a href="https://github.com/Dmitriy12512">Dmitriy12512</a></div>
+      </footer>
     </main>
-    <footer>
-      <div>Made by <a href="https://github.com/Dmitriy12512">Dmitriy12512</a></div>
-    </footer>
+
+    
   </div>
-  
+
   <script type="module" src="js/script.js"></script>
 </body>
 </html>
