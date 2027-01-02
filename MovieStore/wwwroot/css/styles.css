@@ -52,6 +52,17 @@ header {
   box-shadow: 0 10px 24px rgb(0 0 0 / 28%);
 }
 
+.name {
+  width: 100%;
+  background-color: var(--dark);
+  text-align: center;
+  font-weight: 700;
+  font-size: 3rem;
+  padding-bottom: 12px;
+  border-bottom: 1px solid;
+  border-radius: 0;
+}
+
 .tl-action,
 .seed-controls,
 .view-controls {
@@ -254,7 +265,7 @@ nav button:disabled {
 
 .gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
   align-items: start;
   gap: 16px;
 }
@@ -296,6 +307,7 @@ a:hover { text-decoration: underline; }
 .detail { border-radius: 0px }
 
 
+
 @media (max-width: 900px) {
   .toolbar {
     top: 8px;
@@ -318,5 +330,54 @@ a:hover { text-decoration: underline; }
   .detail-grid,
   .gallery {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 475px) {
+  body > div {
+    width: calc(100% - 16px);
+    margin: 8px auto;
+  }
+
+  main {
+    padding: 10px 8px;
+  }
+
+  .toolbar {
+    gap: 10px;
+  }
+
+  .tl-action {
+    max-width: 100%;
+  }
+
+  .card-header {
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+  }
+
+  .card-header > :nth-child(3) {
+    grid-column: 2 / -1;
+  }
+
+  .card-header > :nth-child(4),
+  .card-header > :nth-child(5) {
+    grid-row: 2;
+  }
+
+  .card-header > :nth-child(4) {
+    grid-column: 2;
+  }
+
+  .card-header > :nth-child(5) {
+    grid-column: 3;
+  }
+
+  .card-trailer-wrap,
+  .detail {
+    padding: 8px;
+  }
+
+  .trailer {
+    min-height: 150px;
   }
 }

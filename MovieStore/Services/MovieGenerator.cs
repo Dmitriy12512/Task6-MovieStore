@@ -19,7 +19,7 @@ public record RegionData(
 public record ReviewDto(string Author, string Text);
 
 public record MovieDto(
-    int Index,
+    long Index,
     string Title,
     string[] Actors,
     int Year,
@@ -43,13 +43,18 @@ public class MovieGenerator
     public IEnumerable<object> GetLocalizations() =>
         _localization.Values.Select(l => new { l.Region, l.RegionName });
 
-    public IReadOnlyList<MovieDto> GenerateBatch(string localization, string seed, double likesAvg, double reviewsAvg, int startIndex = 1, int count = 20)
+    public IReadOnlyList<MovieDto> GenerateBatch(
+        string localization, string seed, double likesAvg, double reviewsAvg, long page = 1, int pageSize = 20)
     {
         var data = _localization.GetValueOrDefault(localization) ?? _localization.Values.First();
-        return [.. Enumerable.Range(startIndex, count).Select(i => GenerateMovie(data, seed, likesAvg, reviewsAvg, i))];
+        long startIndex = (Math.Max(1, page) - 1) * pageSize + 1;
+        var list = new List<MovieDto>(pageSize);
+        for (int i = 0; i < pageSize; i++)
+            list.Add(GenerateMovie(data, seed, likesAvg, reviewsAvg, startIndex + i));
+        return list;
     }
 
-    private static MovieDto GenerateMovie(RegionData data, string seed, double likesAvg, double reviewsAvg, int index)
+    private static MovieDto GenerateMovie(RegionData data, string seed, double likesAvg, double reviewsAvg, long index)
     {
         var coreRng = CreateRng(seed, data.Region, index, "core");
         var coreFaker = new Faker(data.BogusLocale) { Random = coreRng };
@@ -73,7 +78,7 @@ public class MovieGenerator
         return new MovieDto(index, title, actors, year, genre, likes, reviews);
     }
 
-    private static Randomizer CreateRng(string seed, string localization, int index, string stream)
+    private static Randomizer CreateRng(string seed, string localization, long index, string stream)
     {
         ulong hash = XxHash64.HashToUInt64(Encoding.UTF8.GetBytes($"{seed}|{localization}|{index}|{stream}"));
         return new Randomizer(unchecked((int)(hash ^ (hash >> 32))));
